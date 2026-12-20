@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리가 만드는 데이터 | 문항 제안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#1d1d1f;--sub:#5a6270;--navy:#1d3b5c;--line:#d5dbe3;--soft:#f2f5f9;--red:#b42318;--green:#1f6f43;--warn:#fff4d6}
+*{box-sizing:border-box}
+body{margin:0;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#f6f7f9;word-break:keep-all;line-height:1.6;font-size:16px}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 18px 60px}
+h1{margin:0;font-size:32px;letter-spacing:-.5px}
+.lead{color:var(--sub);margin:6px 0 18px}
+h2{font-size:20px;margin:0 0 10px;color:var(--navy)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.45}
+.step b{display:block;color:var(--navy)}
+.step .n{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;padding:0 7px;font-size:13px;margin-bottom:3px}
+.step.now{background:var(--warn);border-color:#e3b23c}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+td{border-top:1px solid var(--line);padding:7px 6px;vertical-align:top}
+td.x{color:var(--red);width:47%} td.o{color:var(--green)}
+td .why{display:block;color:var(--sub);font-size:13px}
+.fmt td:first-child{font-weight:700;white-space:nowrap;width:38%}
+ul{margin:0;padding-left:1.1em}
+.ban{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
+.ban span{background:#fdecea;color:var(--red);font-weight:700;border-radius:999px;padding:2px 12px}
+/* 제안 폼 */
+#propose{scroll-margin-top:10px}
+.formwrap{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+label.t{display:block;font-weight:700;margin:12px 0 4px}
+label.t small{font-weight:400;color:var(--sub)}
+input[type=text],textarea,select{width:100%;font:inherit;border:1px solid #b9c3cf;border-radius:8px;padding:8px 10px;background:#fff}
+textarea{min-height:64px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid #7aa2c7;border-color:#7aa2c7}
+.row3{display:grid;grid-template-columns:110px 1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{border:1px solid #b9c3cf;border-radius:999px;padding:4px 12px;cursor:pointer;font-size:15px;background:#fff}
+.chips input{display:none}
+.chips input:checked+span{color:#fff}
+.chips label:has(input:checked){background:var(--navy);border-color:var(--navy);color:#fff}
+.q{border:1px solid var(--line);border-radius:12px;padding:4px 14px 14px;margin-top:14px;background:#fbfcfd}
+.q h3{margin:10px 0 0;font-size:17px;display:flex;justify-content:space-between;align-items:center}.del{border:1px solid #e0b4ae;background:#fff;color:var(--red);font:inherit;font-size:13px;padding:2px 10px;border-radius:7px;cursor:pointer}
+.help{color:var(--sub);font-size:13.5px;margin:3px 0 0}
+.addq{margin-top:12px;border:1px dashed #9bb3c4;background:#fff;color:var(--navy);font:inherit;font-weight:700;padding:8px 14px;border-radius:10px;cursor:pointer;width:100%}
+.pv{position:sticky;top:12px}
+.pvbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.pvbox h3{margin:0 0 6px;font-size:15px;color:var(--sub);font-weight:600}
+.pvq{border-top:1px solid var(--line);padding:10px 0 6px}
+.pvq .title{font-weight:700;margin-bottom:6px}
+.pvq .opt{display:flex;align-items:center;gap:8px;margin:3px 0;font-size:15px}
+.pvq .opt i{width:16px;height:16px;border:2px solid #8a96a3;border-radius:50%;display:inline-block;flex:0 0 auto}
+.pvq .num{border-bottom:1px solid #8a96a3;width:60%;height:26px;color:#9aa4b0;font-size:14px}
+.pvq .muted{color:#9aa4b0;font-size:14px}
+.warn{background:var(--warn);border:1px solid #e3b23c;border-radius:10px;padding:8px 12px;margin-top:10px;font-size:14.5px;display:none}
+.err{color:var(--red);font-size:14px;margin-top:6px;min-height:1em}
+.submit{margin-top:16px;width:100%;border:0;background:var(--navy);color:#fff;font:inherit;font-size:17px;font-weight:700;padding:12px;border-radius:12px;cursor:pointer}
+.submit:disabled{opacity:.6;cursor:wait}
+.done{display:none;background:#eaf6ee;border-color:#9cc9ab}
+.done h2{color:var(--green)}
+.basic{margin:0;padding-left:1.6em;display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}.basic li{margin:0;padding:6px 8px;font-size:15px;line-height:1.45;border-radius:8px}.basic li.on{background:#eef3f8}.bpick{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-weight:600}.bpick input{margin-top:5px;width:17px;height:17px;flex:0 0 auto}.breason{margin-top:6px}.bq{display:block}.bk{display:inline-block;font-size:12px;background:var(--navy);color:#fff;border-radius:5px;padding:0 6px;margin-right:6px}.bo{color:var(--sub);font-size:13.5px}
+@media (max-width:820px){.basic{grid-template-columns:1fr}}
+.setup{display:none;background:#fdecea;border:1px solid #e7a59d;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14.5px}
+@media (max-width:820px){.flow{grid-template-columns:1fr 1fr}.grid2,.formwrap{grid-template-columns:1fr}.pv{position:static}.row3{grid-template-columns:1fr 1fr}.row3 .cls{grid-column:1/-1}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="setup" id="setup">선생님 안내 : 이 파일 맨 아래 <b>ENDPOINT</b>에 Apps Script 웹 앱 주소를 넣어야 제출이 저장됩니다.</div>
+
+  <h1>우리가 만드는 데이터</h1>
+  <p class="lead">2학년이 함께 답할 설문을 만들고, 모인 데이터로 내 가설을 확인합니다. 문항은 여러분이 만듭니다.</p>
+
+  <div class="flow">
+    <div class="step now"><span class="n">오늘</span><b>고르고 제안하기</b>기본 문항을 고르고, 내 가설과 문항(최대 5개)을 냅니다.</div>
+    <div class="step"><span class="n">다음 시간</span><b>반별로 고르기</b>우리 반 제안 중 10개 안쪽으로 골라 공동 설문을 만듭니다.</div>
+    <div class="step"><span class="n">그다음</span><b>공동 설문 응답</b>세 반이 같은 설문에 답합니다. 10분이면 끝납니다.</div>
+    <div class="step"><span class="n">마지막</span><b>내 가설 확인</b>모인 데이터로 분석하고 결과를 한 장으로 정리합니다.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>이렇게 바꿔 보세요</h2>
+      <table>
+        <tr><td class="x">공부 열심히 하나요?<span class="why">'열심히'의 기준이 사람마다 다릅니다.</span></td><td class="o">평일에 혼자 공부하는 시간은 하루 몇 분인가요?</td></tr>
+        <tr><td class="x">휴대폰을 많이 쓰고 잠도 늦게 자나요?<span class="why">두 가지를 한 번에 물으면 답을 나눌 수 없습니다.</span></td><td class="o">하루 휴대폰 사용 시간은? / 평일에 보통 몇 시에 자나요?</td></tr>
+        <tr><td class="x">급식 별로지 않아요?<span class="why">답을 한쪽으로 이끕니다.</span></td><td class="o">학교 급식 만족도는? (1~5점)</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h2>응답 형식을 고르면 할 수 있는 분석이 정해집니다</h2>
+      <table class="fmt">
+        <tr><td>보기 중 하나 고르기</td><td>비율 비교, 교차표, 연관 규칙</td></tr>
+        <tr><td>숫자로 쓰기</td><td>평균 비교, 상관 계수, 회귀</td></tr>
+        <tr><td>1~5점 중 고르기</td><td>평균 비교, 다른 숫자 문항과 상관</td></tr>
+      </table>
+      <p class="help" style="margin-top:8px">보기를 만들 때는 겹치지 않게, 빠지는 사람이 없게 만드세요. 예 : 0시간 / 1시간 미만 / 1~2시간 / 2시간 이상</p>
+    </div>
+    <div class="card">
+      <h2>넣을 수 없는 주제</h2>
+      <div class="ban"><span>연애</span><span>성</span><span>가정 형편</span><span>질병</span></div>
+      <ul>
+        <li>공동 설문은 이름, 학번, 반을 받지 않는 익명 설문입니다.</li>
+        <li>모든 문항은 선택 응답입니다. 민감하거나 답하기 어려운 질문은 응답이 적게 모여 분석하기 어려워질 수 있습니다.</li>
+        <li>특정 친구나 선생님을 평가하는 질문은 받지 않습니다.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>좋은 가설의 모양</h2>
+      <ul>
+        <li>~할수록 ~할 것이다 : 휴대폰 사용 시간이 길수록 잠드는 시각이 늦을 것이다.</li>
+        <li>~한 학생은 ~할 것이다 : 아침을 먹는 학생은 1교시 집중도가 더 높을 것이다.</li>
+        <li>내 문항만으로 부족하면 다른 친구 문항과 엮어도 됩니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <form id="f" novalidate>
+  <div class="card">
+    <h2>1. 나</h2>
+    <p class="help" style="margin:0">제안과 선택은 세부능력 및 특기사항 기록에 참고합니다. 학번과 이름은 이 기록에만 쓰고 공동 설문 응답과는 연결하지 않습니다.</p>
+    <div class="row3">
+      <div class="cls"><label class="t" for="cls">반</label><select id="cls"><option value="">고르기</option><option>2-2</option><option>2-3</option><option>2-4</option></select></div>
+      <div><label class="t" for="sid">학번</label><input type="text" id="sid" inputmode="numeric" maxlength="5" placeholder="예: 20215"></div>
+      <div><label class="t" for="name">이름</label><input type="text" id="name" maxlength="10"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. 기본 문항 고르기</h2>
+    <p class="help" style="margin:0 0 10px">선생님이 준비한 기본 문항 10개입니다. 공동 설문에 넣고 싶은 문항을 <b>1~5개</b> 고르세요. 고른 이유는 쓰고 싶을 때만 쓰면 됩니다. 많이 고른 문항이 설문에 들어갑니다.</p>
+    <ol class="basic" id="basic"></ol>
+    <div class="err" id="berr"></div>
+  </div>
+
+  <div class="card" id="propose">
+    <h2>3. 내 문항 제안하기</h2>
+    <p class="help" style="margin:0">기본 문항과 같은 내용은 피하세요. 문항마다 제안한 이유를 함께 쓰고, 오른쪽 미리보기로 설문에 어떻게 보일지 확인하세요.</p>
+    <div class="formwrap">
+      <div>
+        <label class="t" for="hyp">가설 <small>확인할 수 있게 쓰세요</small></label>
+        <textarea id="hyp" maxlength="300" placeholder="예: 아침을 먹는 학생은 1교시 집중도가 더 높을 것이다."></textarea>
+        <label class="t">주제</label>
+        <div class="chips" id="topic"></div>
+        <div id="qs"></div>
+        <button type="button" class="addq" id="addq">+ 문항 하나 더 제안하기 (최대 5개)</button>
+        <label class="t" for="link">함께 엮어 보고 싶은 것 <small>(선택)</small></label>
+        <input type="text" id="link" maxlength="200" placeholder="예: 기본 문항 2번(수면 시간), 8번(숏폼)">
+        <div class="warn" id="warn"><b>넣을 수 없는 주제(연애, 성, 가정 형편, 질병)와 관련된 말이 보여요.</b> 다시 읽어 보고, 해당하지 않으면 아래에 체크한 뒤 제출하세요.<br><label><input type="checkbox" id="warnok"> 넣을 수 없는 주제가 아닙니다</label></div>
+        <div class="err" id="err"></div>
+        <button type="submit" class="submit" id="submit">기본 문항 선택과 제안 제출하기</button>
+      </div>
+      <div class="pv"><div class="pvbox"><h3>공동 설문 미리보기</h3><div id="pv"></div></div></div>
+    </div>
+  </div>
+  </form>
+
+  <div class="card done" id="done">
+    <h2>제출했습니다</h2>
+    <p id="doneText" style="margin:0 0 8px"></p>
+    <p class="help" style="margin:0">다음 시간에 반별로 공동 설문에 넣을 문항을 고릅니다. 아직 결과 보고서를 내지 않았다면 지금 마무리하세요.</p>
+    <button type="button" class="addq" id="again" style="margin-top:12px">고쳐서 다시 내기</button>
+  </div>
+</div>
+
+<script>
+/* Apps Script 웹 앱 주소를 따옴표 안에 넣으세요 (https://script.google.com/macros/s/…/exec) */
+const ENDPOINT = 'https://script.googleusercontent.com/a/macros/goedu.kr/echo?user_content_key=AYwcFur2g7XkVw-xQ2OTJzUGC34e-GdwhjUHqsUbYjQzNJNNIwzQBtB0-iO2d78hIHF9oCHC6SKfL1SRF0zSZ75eCOGfYIX43se_n06r2yJ7tSxRdZy9w0DBJzmVRkJc17zLe_qfbkiyN6IXEEE5V6zRW0Lre2w0tHXyQRZempLnCtF4iV6cBXKY1HFiRlIagbH9MTTaB5uZlygCArcphsrQn267551Q2Bdzg7w7yiRpM3soq9cPaFXvO_JA7cxJDxSyRUCIEG_hTig7PRikkFnC7l4hX4terBAEYtXaM-o9&lib=MOnePmyEBunHvIFMnjMUhfpdiMjpZABYV';
+
+const BASIC = [["어제 하루 휴대폰 스크린 타임은 몇 분이었나요?", "숫자로 쓰기", "분"], ["평일에 평균 몇 시간 자나요?", "숫자로 쓰기", "시간"], ["평일 아침 식사는 어떻게 하나요?", "보기 중 하나 고르기", "거의 매일 먹는다, 주 2~4번 먹는다, 거의 안 먹는다"], ["집에서 학교까지 오는 데 몇 분 걸리나요?", "숫자로 쓰기", "분"], ["일주일에 땀이 날 만큼 운동하는 날은 며칠인가요?", "보기 중 하나 고르기", "0일, 1~2일, 3~4일, 5일 이상"], ["하루 중 공부가 가장 잘 되는 시간대는 언제인가요?", "보기 중 하나 고르기", "아침, 낮, 저녁, 밤늦게, 잘 모르겠다"], ["스트레스를 받을 때 가장 먼저 하는 것은 무엇인가요?", "보기 중 하나 고르기", "잠자기, 게임, 음악·영상 보기, 운동, 친구와 이야기, 먹기, 기타"], ["숏폼(쇼츠·릴스 등)을 보다가 생각보다 훨씬 오래 본 적이 얼마나 자주 있나요?", "1~5점 중 고르기", "거의 없다, 거의 매일"], ["내 진로를 어느 정도 정했나요?", "1~5점 중 고르기", "전혀 못 정했다, 확실히 정했다"], ["일주일에 카페인 음료(커피·에너지 음료 등)를 몇 번 마시나요?", "보기 중 하나 고르기", "안 마신다, 1~2번, 3~5번, 6번 이상"]];
+const TOPICS = ['생활 습관','공부·성적','진로','여가·소비','학교생활','사회·시사','기타'];
+const KINDS = [
+  {k:'보기 중 하나 고르기', label:'보기', ph:'쉼표로 구분 (예: 거의 매일, 주 2~3번, 거의 안 먹음)', help:'보기는 2개 이상, 겹치지 않게 쓰세요. 설문에는 "응답하지 않음"이 자동으로 붙습니다.'},
+  {k:'숫자로 쓰기', label:'단위', ph:'예: 분, 시간, 원, 권', help:'정확한 숫자를 묻기 부담스러우면 "보기 중 하나 고르기"로 구간을 나누세요.'},
+  {k:'1~5점 중 고르기', label:'양 끝의 뜻', ph:'쉼표로 구분 (예: 전혀 아니다, 매우 그렇다)', help:'비워 두면 "전혀 아니다, 매우 그렇다"로 들어갑니다.'}
+];
+const MAXQ = 5, MAXB = 5;
+const BAN = ['연애','사귀','애인','남자친구','여자친구','남친','여친','이성 친구','성관계','성경험','스킨십','형편','소득','월급','빚','집안 사정','질병','질환','병원','투병','장애'];
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+if (!ENDPOINT) $('#setup').style.display = 'block';
+
+/* 기본 문항 */
+const kLabel = {'숫자로 쓰기':'숫자','보기 중 하나 고르기':'고르기','1~5점 중 고르기':'1~5점'};
+function bOpt(k, o){ if (k==='숫자로 쓰기') return '단위 : '+o; if (k==='1~5점 중 고르기'){ const [a,b]=o.split(',').map(x=>x.trim()); return '1 '+a+' ~ 5 '+b; } return o.split(',').map(x=>x.trim()).join(' / '); }
+$('#basic').innerHTML = BASIC.map((b,i) => `<li><label class="bpick"><input type="checkbox" value="${i+1}"><span class="bq">${esc(b[0])}</span></label><span class="bk">${kLabel[b[1]]}</span><span class="bo">${esc(bOpt(b[1],b[2]))}</span><input type="text" class="breason" maxlength="150" placeholder="고른 이유 (선택)" hidden></li>`).join('');
+$$('#basic input[type=checkbox]').forEach(cb => cb.addEventListener('change', () => {
+  const n = $$('#basic input[type=checkbox]:checked').length;
+  if (n > MAXB) { cb.checked = false; $('#berr').textContent = '기본 문항은 5개까지 고를 수 있습니다.'; return; }
+  $('#berr').textContent = '';
+  const r = cb.closest('li').querySelector('.breason'); r.hidden = !cb.checked;
+  cb.closest('li').classList.toggle('on', cb.checked);
+}));
+
+/* 내 문항 */
+$('#topic').innerHTML = TOPICS.map(t => `<label><input type="radio" name="topic" value="${t}"><span>${t}</span></label>`).join('');
+let qid = 0;
+function addQ(){
+  const n = $$('#qs .q').length; if (n >= MAXQ) return;
+  qid++;
+  const q = document.createElement('div'); q.className = 'q';
+  q.innerHTML = `<h3><span class="qn"></span>${n ? '<button type="button" class="del">삭제</button>' : ''}</h3>
+    <label class="t">질문 <small>설문에 실릴 문장 그대로</small></label>
+    <input type="text" class="qt" maxlength="120" placeholder="예: 평소 아침을 먹고 등교하나요?">
+    <label class="t">응답 형식</label>
+    <div class="chips kind">${KINDS.map((o,i) => `<label><input type="radio" name="kind${qid}" value="${i}" ${i===0?'checked':''}><span>${o.k}</span></label>`).join('')}</div>
+    <label class="t opt-label">보기</label>
+    <input type="text" class="qo" maxlength="200">
+    <p class="help qh"></p>
+    <label class="t">이 문항을 제안한 이유 <small>이 문항으로 무엇을 알고 싶은지, 내 가설과 어떻게 이어지는지</small></label>
+    <input type="text" class="qw" maxlength="200" placeholder="예: 아침을 먹는지에 따라 집중도가 달라지는지 보려고">`;
+  $('#qs').appendChild(q);
+  q.addEventListener('input', render);
+  q.addEventListener('change', () => { syncHelp(q); render(); });
+  const del = q.querySelector('.del'); if (del) del.addEventListener('click', () => { q.remove(); renum(); render(); });
+  syncHelp(q); renum(); render();
+  if (n) q.querySelector('.qt').focus();
+}
+function renum(){ const qs = $$('#qs .q'); qs.forEach((q,i) => q.querySelector('.qn').textContent = '문항 ' + (i+1)); $('#addq').hidden = qs.length >= MAXQ; }
+function qData(q){
+  const i = +(q.querySelector('.kind input:checked')||{value:0}).value;
+  return { title: q.querySelector('.qt').value.trim(), kind: KINDS[i].k, ki: i, why: q.querySelector('.qw').value.trim(),
+           opts: q.querySelector('.qo').value.split(',').map(s=>s.trim()).filter(Boolean) };
+}
+function syncHelp(q){
+  const i = qData(q).ki;
+  q.querySelector('.opt-label').textContent = KINDS[i].label;
+  q.querySelector('.qo').placeholder = KINDS[i].ph;
+  q.querySelector('.qh').textContent = KINDS[i].help;
+}
+function render(){
+  $('#pv').innerHTML = $$('#qs .q').map(q => {
+    const d = qData(q); let body = '';
+    if (d.ki === 0) body = (d.opts.length ? d.opts : ['보기 1','보기 2']).concat(['응답하지 않음']).map(o => `<div class="opt"><i></i>${esc(o)}</div>`).join('');
+    else if (d.ki === 1) body = `<div class="num">숫자만 입력${d.opts.length?' ('+esc(d.opts.join(', '))+')':''}</div><div class="muted">답하기 어려우면 비워 둘 수 있습니다.</div>`;
+    else { const lo = d.opts[0]||'전혀 아니다', hi = d.opts[1]||'매우 그렇다'; body = ['1 ('+lo+')','2','3','4','5 ('+hi+')','응답하지 않음'].map(o => `<div class="opt"><i></i>${esc(o)}</div>`).join(''); }
+    return `<div class="pvq"><div class="title">${esc(d.title||'(질문을 쓰면 여기에 보입니다)')}</div>${body}</div>`;
+  }).join('');
+  const text = [$('#hyp').value, $('#link').value, ...$$('#qs .q').flatMap(q => [q.querySelector('.qt').value, q.querySelector('.qo').value])].join(' ');
+  const hit = BAN.some(w => text.includes(w));
+  $('#warn').style.display = hit ? 'block' : 'none';
+  if (!hit) $('#warnok').checked = false;
+}
+['#hyp','#link'].forEach(s => $(s).addEventListener('input', render));
+$('#addq').addEventListener('click', addQ);
+addQ();
+
+function check(){
+  if (!$('#cls').value) return '반을 고르세요.';
+  if (!/^\d{5}$/.test($('#sid').value.trim())) return '학번 다섯 자리를 숫자로 쓰세요.';
+  if (!$('#name').value.trim()) return '이름을 쓰세요.';
+  const picked = $$('#basic input:checked');
+  if (!picked.length) return '기본 문항을 1개 이상 고르세요.';
+  if ($('#hyp').value.trim().length < 8) return '가설을 한 문장으로 써 주세요.';
+  if (!document.querySelector('input[name=topic]:checked')) return '주제를 고르세요.';
+  const qs = $$('#qs .q').map(qData);
+  for (let i = 0; i < qs.length; i++) {
+    const d = qs[i], tag = '문항 ' + (i+1) + ' : ';
+    if (d.title.length < 5) return tag + '질문을 써 주세요. 필요 없는 문항은 삭제하세요.';
+    if (d.ki === 0 && d.opts.length < 2) return tag + '보기를 쉼표로 구분해 2개 이상 쓰세요.';
+    if (d.why.length < 5) return tag + '이 문항을 제안한 이유를 써 주세요.';
+  }
+  if ($('#warn').style.display === 'block' && !$('#warnok').checked) return '넣을 수 없는 주제가 아닌지 확인하고 체크해 주세요.';
+  return '';
+}
+
+$('#f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = check(); $('#err').textContent = msg; if (msg) return;
+  if (!ENDPOINT) { $('#err').textContent = '아직 제출 주소가 설정되지 않았습니다. 선생님께 알려 주세요.'; return; }
+  const data = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
+    cls: $('#cls').value, sid: $('#sid').value.trim(), name: $('#name').value.trim(),
+    basic: $$('#basic input:checked').map(cb => ({n: +cb.value, why: cb.closest('li').querySelector('.breason').value.trim()})),
+    hyp: $('#hyp').value.trim(), topic: document.querySelector('input[name=topic]:checked').value,
+    qs: $$('#qs .q').map(qData).map(d => ({q: d.title, k: d.kind, o: d.opts.join(', '), why: d.why})),
+    link: $('#link').value.trim()
+  };
+  const btn = $('#submit'); btn.disabled = true; btn.textContent = '보내는 중…';
+  try {
+    try {
+      const r = await fetch(ENDPOINT, {method:'POST', body: JSON.stringify(data)});
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.msg || '저장 실패');
+    } catch (err) {
+      if (!(err instanceof TypeError) && !(err instanceof SyntaxError)) throw err;
+      // 응답을 읽지 못한 경우 한 번 더 보냄 (같은 id라 시트에는 한 번만 저장됨)
+      await fetch(ENDPOINT, {method:'POST', mode:'no-cors', body: JSON.stringify(data)});
+    }
+    $('#f').style.display = 'none'; $('#done').style.display = 'block';
+    $('#doneText').textContent = `${data.cls} ${data.name} : 기본 문항 ${data.basic.length}개를 고르고, 문항 ${data.qs.length}개를 제안했습니다.`;
+    window.scrollTo({top: $('#done').offsetTop - 10});
+  } catch (err) {
+    $('#err').textContent = '제출하지 못했습니다. 잠시 뒤 다시 눌러 보세요. (' + err.message + ')';
+  } finally { btn.disabled = false; btn.textContent = '기본 문항 선택과 제안 제출하기'; }
+});
+$('#again').addEventListener('click', () => { $('#done').style.display = 'none'; $('#f').style.display = 'block'; $('#f').scrollIntoView(); });
+</script>
+</body>
+</html>
