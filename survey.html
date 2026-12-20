@@ -56,6 +56,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid #7aa2c7;border-color:#
 .pvq .num{border-bottom:1px solid #8a96a3;width:60%;height:26px;color:#9aa4b0;font-size:14px}
 .pvq .muted{color:#9aa4b0;font-size:14px}
 .warn{background:var(--warn);border:1px solid #e3b23c;border-radius:10px;padding:8px 12px;margin-top:10px;font-size:14.5px;display:none}
+.cnt{text-align:right;font-size:12.5px;color:#a0602a;margin-top:2px}.cnt.ok{color:var(--green)}
 .err{color:var(--red);font-size:14px;margin-top:6px;min-height:1em}
 .submit{margin-top:16px;width:100%;border:0;background:var(--navy);color:#fff;font:inherit;font-size:17px;font-weight:700;padding:12px;border-radius:12px;cursor:pointer}
 .submit:disabled{opacity:.6;cursor:wait}
@@ -69,7 +70,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid #7aa2c7;border-color:#
 </head>
 <body>
 <div class="wrap">
-  <div class="setup" id="setup">선생님 안내 : 이 파일 맨 아래 <b>ENDPOINT</b>에 Apps Script 웹 앱 주소를 넣어야 제출이 저장됩니다.</div>
+  <div class="setup" id="setup">선생님 안내 : 같은 폴더에 <b>config.js</b>를 올리고 그 안에 Apps Script 웹 앱 주소를 넣어야 제출이 저장됩니다.</div>
 
   <h1>우리가 만드는 데이터</h1>
   <p class="lead">2학년이 함께 답할 설문을 만들고, 모인 데이터로 내 가설을 확인합니다. 문항은 여러분이 만듭니다.</p>
@@ -141,8 +142,8 @@ input:focus,textarea:focus,select:focus{outline:2px solid #7aa2c7;border-color:#
     <p class="help" style="margin:0">기본 문항과 같은 내용은 피하세요. 문항마다 제안한 이유를 함께 쓰고, 오른쪽 미리보기로 설문에 어떻게 보일지 확인하세요.</p>
     <div class="formwrap">
       <div>
-        <label class="t" for="hyp">가설 <small>확인할 수 있게 쓰세요</small></label>
-        <textarea id="hyp" maxlength="300" placeholder="예: 아침을 먹는 학생은 1교시 집중도가 더 높을 것이다."></textarea>
+        <label class="t" for="hyp">가설 <small>확인할 수 있게 한 문장으로 (10자 이상)</small></label>
+        <textarea id="hyp" maxlength="300" data-min="10" placeholder="예: 아침을 먹는 학생은 1교시 집중도가 더 높을 것이다."></textarea><div class="cnt" data-for="hyp"></div>
         <label class="t">주제</label>
         <div class="chips" id="topic"></div>
         <div id="qs"></div>
@@ -166,9 +167,10 @@ input:focus,textarea:focus,select:focus{outline:2px solid #7aa2c7;border-color:#
   </div>
 </div>
 
+<script src="config.js"></script>
 <script>
-/* Apps Script 웹 앱 주소를 따옴표 안에 넣으세요 (https://script.google.com/macros/s/…/exec) */
-const ENDPOINT = 'https://script.googleusercontent.com/a/macros/goedu.kr/echo?user_content_key=AYwcFur2g7XkVw-xQ2OTJzUGC34e-GdwhjUHqsUbYjQzNJNNIwzQBtB0-iO2d78hIHF9oCHC6SKfL1SRF0zSZ75eCOGfYIX43se_n06r2yJ7tSxRdZy9w0DBJzmVRkJc17zLe_qfbkiyN6IXEEE5V6zRW0Lre2w0tHXyQRZempLnCtF4iV6cBXKY1HFiRlIagbH9MTTaB5uZlygCArcphsrQn267551Q2Bdzg7w7yiRpM3soq9cPaFXvO_JA7cxJDxSyRUCIEG_hTig7PRikkFnC7l4hX4terBAEYtXaM-o9&lib=MOnePmyEBunHvIFMnjMUhfpdiMjpZABYV';
+/* 제출 주소는 같은 폴더의 config.js에서 읽습니다. (이 파일을 고쳐 다시 올려도 주소를 다시 넣을 필요가 없습니다) */
+const ENDPOINT = (window.ENDPOINT || 'https://script.google.com/macros/s/AKfycbyshmGi1j2Me5O8y3L_uh_1u6Gz397l7vp6CUCeGBldK0IXggcrytqZ_A2qPVUUFrXOvg/exec').trim();
 
 const BASIC = [["어제 하루 휴대폰 스크린 타임은 몇 분이었나요?", "숫자로 쓰기", "분"], ["평일에 평균 몇 시간 자나요?", "숫자로 쓰기", "시간"], ["평일 아침 식사는 어떻게 하나요?", "보기 중 하나 고르기", "거의 매일 먹는다, 주 2~4번 먹는다, 거의 안 먹는다"], ["집에서 학교까지 오는 데 몇 분 걸리나요?", "숫자로 쓰기", "분"], ["일주일에 땀이 날 만큼 운동하는 날은 며칠인가요?", "보기 중 하나 고르기", "0일, 1~2일, 3~4일, 5일 이상"], ["하루 중 공부가 가장 잘 되는 시간대는 언제인가요?", "보기 중 하나 고르기", "아침, 낮, 저녁, 밤늦게, 잘 모르겠다"], ["스트레스를 받을 때 가장 먼저 하는 것은 무엇인가요?", "보기 중 하나 고르기", "잠자기, 게임, 음악·영상 보기, 운동, 친구와 이야기, 먹기, 기타"], ["숏폼(쇼츠·릴스 등)을 보다가 생각보다 훨씬 오래 본 적이 얼마나 자주 있나요?", "1~5점 중 고르기", "거의 없다, 거의 매일"], ["내 진로를 어느 정도 정했나요?", "1~5점 중 고르기", "전혀 못 정했다, 확실히 정했다"], ["일주일에 카페인 음료(커피·에너지 음료 등)를 몇 번 마시나요?", "보기 중 하나 고르기", "안 마신다, 1~2번, 3~5번, 6번 이상"]];
 const TOPICS = ['생활 습관','공부·성적','진로','여가·소비','학교생활','사회·시사','기타'];
@@ -204,20 +206,21 @@ function addQ(){
   qid++;
   const q = document.createElement('div'); q.className = 'q';
   q.innerHTML = `<h3><span class="qn"></span>${n ? '<button type="button" class="del">삭제</button>' : ''}</h3>
-    <label class="t">질문 <small>설문에 실릴 문장 그대로</small></label>
+    <label class="t">질문 <small>설문에 실릴 문장 그대로 (5자 이상)</small></label>
     <input type="text" class="qt" maxlength="120" placeholder="예: 평소 아침을 먹고 등교하나요?">
     <label class="t">응답 형식</label>
     <div class="chips kind">${KINDS.map((o,i) => `<label><input type="radio" name="kind${qid}" value="${i}" ${i===0?'checked':''}><span>${o.k}</span></label>`).join('')}</div>
     <label class="t opt-label">보기</label>
     <input type="text" class="qo" maxlength="200">
     <p class="help qh"></p>
-    <label class="t">이 문항을 제안한 이유 <small>이 문항으로 무엇을 알고 싶은지, 내 가설과 어떻게 이어지는지</small></label>
-    <input type="text" class="qw" maxlength="200" placeholder="예: 아침을 먹는지에 따라 집중도가 달라지는지 보려고">`;
+    <label class="t">이 문항을 제안한 이유 <small>이 문항으로 무엇을 알고 싶은지, 내 가설과 어떻게 이어지는지 (15자 이상)</small></label>
+    <input type="text" class="qw" maxlength="200" data-min="15" placeholder="예: 아침을 먹는지에 따라 1교시 집중도가 달라지는지 보려고">
+    <div class="cnt"></div>`;
   $('#qs').appendChild(q);
   q.addEventListener('input', render);
   q.addEventListener('change', () => { syncHelp(q); render(); });
   const del = q.querySelector('.del'); if (del) del.addEventListener('click', () => { q.remove(); renum(); render(); });
-  syncHelp(q); renum(); render();
+  syncHelp(q); renum(); render(); counters();
   if (n) q.querySelector('.qt').focus();
 }
 function renum(){ const qs = $$('#qs .q'); qs.forEach((q,i) => q.querySelector('.qn').textContent = '문항 ' + (i+1)); $('#addq').hidden = qs.length >= MAXQ; }
@@ -246,8 +249,14 @@ function render(){
   if (!hit) $('#warnok').checked = false;
 }
 ['#hyp','#link'].forEach(s => $(s).addEventListener('input', render));
+function counters(){
+  const set = (el, box) => { const n = el.value.trim().length, m = +el.dataset.min; box.textContent = n + '자 / ' + m + '자 이상'; box.classList.toggle('ok', n >= m); };
+  set($('#hyp'), document.querySelector('.cnt[data-for=hyp]'));
+  $$('#qs .q').forEach(q => set(q.querySelector('.qw'), q.querySelector('.qw').nextElementSibling));
+}
+document.addEventListener('input', counters);
 $('#addq').addEventListener('click', addQ);
-addQ();
+addQ(); counters();
 
 function check(){
   if (!$('#cls').value) return '반을 고르세요.';
@@ -255,14 +264,14 @@ function check(){
   if (!$('#name').value.trim()) return '이름을 쓰세요.';
   const picked = $$('#basic input:checked');
   if (!picked.length) return '기본 문항을 1개 이상 고르세요.';
-  if ($('#hyp').value.trim().length < 8) return '가설을 한 문장으로 써 주세요.';
+  if ($('#hyp').value.trim().length < 10) return '가설을 10자 이상 한 문장으로 써 주세요. (지금 ' + $('#hyp').value.trim().length + '자)';
   if (!document.querySelector('input[name=topic]:checked')) return '주제를 고르세요.';
   const qs = $$('#qs .q').map(qData);
   for (let i = 0; i < qs.length; i++) {
     const d = qs[i], tag = '문항 ' + (i+1) + ' : ';
-    if (d.title.length < 5) return tag + '질문을 써 주세요. 필요 없는 문항은 삭제하세요.';
+    if (d.title.length < 5) return tag + '질문을 5자 이상 써 주세요. 필요 없는 문항은 삭제하세요.';
     if (d.ki === 0 && d.opts.length < 2) return tag + '보기를 쉼표로 구분해 2개 이상 쓰세요.';
-    if (d.why.length < 5) return tag + '이 문항을 제안한 이유를 써 주세요.';
+    if (d.why.length < 15) return tag + '제안한 이유를 15자 이상 써 주세요. (지금 ' + d.why.length + '자)';
   }
   if ($('#warn').style.display === 'block' && !$('#warnok').checked) return '넣을 수 없는 주제가 아닌지 확인하고 체크해 주세요.';
   return '';
