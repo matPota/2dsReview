@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리가 만든 데이터 · 분석 계획서</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#1c2030;--sub:#5d6475;--line:#e2e5ee;--navy:#1f2a55;--accent:#3b5bdb;--soft:#eef2ff;--red:#d6334a;--green:#1f8a5b;--amber:#fff3d1;
+  --font:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;--mono:"D2Coding","Consolas",monospace}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--ink);background:#f4f5f8;line-height:1.7;word-break:keep-all}
+header{background:linear-gradient(135deg,#1f2a55,#3a2f6b);color:#fff}
+header .wrap{padding:28px 20px 26px}
+header .kick{color:#ffd43b;font-weight:800;font-size:14px}
+header h1{margin:4px 0 6px;font-size:28px}
+header p{margin:0;color:#d5dcf5;font-size:15px}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+main.wrap{padding-top:20px;padding-bottom:60px}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin-bottom:16px}
+h2{margin:0 0 4px;font-size:19px;display:flex;align-items:center;gap:10px}
+h2 .no{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.desc{color:var(--sub);font-size:14.5px;margin:0 0 14px}
+.step1{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 16px;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;font-family:inherit;text-decoration:none;display:inline-block}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:hover{background:#4c6ef5;color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+label.f{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+label.f small{font-weight:500;color:var(--sub);margin-left:6px}
+input[type=text],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15.5px;font-family:inherit;outline:none;background:#fff}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,91,219,.12)}
+textarea{min-height:84px;resize:vertical;line-height:1.6}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.cnt{font-size:12.5px;color:var(--sub);text-align:right}
+.cnt.ok{color:var(--green)}
+.var{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px;background:#fbfcff;display:none;font-size:14px}
+.var.on{display:block}
+.var .q{font-weight:700}
+.var .k{display:inline-block;border-radius:99px;padding:1px 10px;font-size:12.5px;font-weight:800;margin-right:6px}
+.k-n{background:#e3f6ec;color:#17663f}.k-o{background:#e8edff;color:#28348a}.k-c{background:#fff1d6;color:#8a5a00}
+.var .m{color:var(--sub);margin-top:4px}
+.var code{font-family:var(--mono);background:#f1f3f9;border-radius:4px;padding:0 5px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13.5px;color:var(--sub);margin:-6px 0 6px}
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mth{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:14.5px;line-height:1.5}
+.mth input{margin-top:4px}
+.mth b{display:block}
+.mth span{color:var(--sub);font-size:13px}
+.mth.rec{border-color:#9fb3f5;background:#f4f7ff}
+.mth .tag{display:none;background:var(--accent);color:#fff;border-radius:6px;font-size:11.5px;font-weight:800;padding:0 6px;margin-left:6px;vertical-align:1px}
+.mth.rec .tag{display:inline-block}
+.hint{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:14px;margin:4px 0 12px;display:none}
+.hint.on{display:block}
+.cks{display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+.cks label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.cks input{margin-top:5px}
+.submitbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.submitbar .msg{font-size:14px;color:var(--red);font-weight:600;flex:1}
+.notice{background:var(--amber);border:1px solid #efd27a;border-radius:12px;padding:12px 16px;font-size:14px;margin-bottom:16px}
+.done{text-align:center;padding:36px 26px}
+.summary{text-align:left;background:#f7f8fc;border-radius:12px;padding:14px 18px;margin-top:14px;font-size:14.5px;white-space:pre-wrap}
+@media (max-width:700px){.row3,.roles,.methods{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="kick">2학년 데이터 과학 · 우리가 만드는 데이터</div>
+  <h1>📝 분석 계획서</h1>
+  <p>공동 설문에 답했다면, 이 데이터로 무엇을 어떻게 확인할지 계획해요. 다음 시간에 이 계획대로 실제 데이터를 분석합니다.</p>
+</div></header>
+
+<main class="wrap" id="form">
+  <div class="notice" id="noEndpoint" style="display:none">아직 제출 받을 곳이 설정되지 않았어요. 선생님께 알려 주세요.</div>
+
+  <section>
+    <h2><span class="no">1</span>공동 설문 먼저 답하기</h2>
+    <div class="step1">
+      <p class="desc" style="margin:0;flex:1">아직 설문에 답하지 않았다면 먼저 답해 주세요. 휴대폰으로 QR을 찍었다면 이 단계는 건너뛰어도 돼요.</p>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeP-QkOaw2XDbniUpjFj0wTxjrAQ-4s_V1GhJt6y6O7u1jmxw/viewform?usp=sharing&ouid=107050632884218849570" target="_blank">공동 설문 열기 ↗</a>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no">2</span>내 정보와 가설</h2>
+    <p class="desc">학번과 이름은 선생님만 봐요. 설문 응답과는 연결되지 않아요.</p>
+    <div class="row3">
+      <div><label class="f" for="cls">반</label><select id="cls"><option value="">고르기</option><option>2-2</option><option>2-3</option><option>2-4</option></select></div>
+      <div><label class="f" for="sid">학번</label><input type="text" id="sid" inputmode="numeric" maxlength="5" placeholder="예 : 20305"></div>
+      <div><label class="f" for="name">이름</label><input type="text" id="name" maxlength="10" placeholder="예 : 홍길동"></div>
+    </div>
+    <label class="f" for="hyp">확인하고 싶은 가설 <small>10자 이상 · 제안할 때 쓴 가설도, 설문을 하며 새로 생긴 궁금증도 좋아요</small></label>
+    <textarea id="hyp" maxlength="300" placeholder="예 : 늦게 자는 학생일수록 1교시 수업 집중도가 낮을 것이다."></textarea>
+    <div class="cnt" id="hypC">0자 / 10자 이상</div>
+  </section>
+
+  <section>
+    <h2><span class="no">3</span>쓸 변수 고르기</h2>
+    <p class="desc">설문 문항 하나가 데이터의 열(변수) 하나가 돼요. 가설에서 <b>궁금한 결과</b>와 <b>그 결과에 영향을 줄 것 같은 것</b>을 골라 보세요.</p>
+    <div class="legend"><span><span class="k k-n">숫자</span>값이 숫자 그대로</span><span><span class="k k-o">순서 숫자</span>보기 순서대로 1, 2, 3…</span><span><span class="k k-c">글자(범주)</span>고른 보기 글자 그대로</span></div>
+    <div class="roles">
+      <div><label class="f" for="vy">궁금한 결과 (Y) <small>필수</small></label><select id="vy"></select><div class="var" id="iy"></div></div>
+      <div><label class="f" for="vx">영향을 줄 것 같은 것 (X) <small>필수</small></label><select id="vx"></select><div class="var" id="ix"></div></div>
+      <div><label class="f" for="vx2">더 보고 싶은 것 (X2) <small>선택</small></label><select id="vx2"></select><div class="var" id="ix2"></div></div>
+      <div><label class="f" for="vg">나눠 볼 기준 (그룹) <small>선택 · 예 : 공부 방법별로 따로 보기</small></label><select id="vg"></select><div class="var" id="ig"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no">4</span>분석 방법 고르기</h2>
+    <p class="desc">고른 변수의 종류에 어울리는 방법에 <b>추천</b>이 붙어요. 하나 이상 고르세요.</p>
+    <div class="hint" id="mHint"></div>
+    <div class="methods" id="methods"></div>
+  </section>
+
+  <section>
+    <h2><span class="no">5</span>예상 결과</h2>
+    <p class="desc">가설이 맞다면 그래프나 숫자가 어떻게 나올지 미리 써 보세요. 다음 시간에 실제 결과와 비교해요.</p>
+    <textarea id="expect" maxlength="400" placeholder="예 : 취침 시각 숫자가 클수록(늦게 잘수록) 1교시 집중 점수의 평균이 낮아지는 계단 모양의 막대그래프가 나올 것이다."></textarea>
+    <div class="cnt" id="expectC">0자 / 20자 이상</div>
+  </section>
+
+  <section>
+    <h2><span class="no">6</span>해석할 때 조심할 점</h2>
+    <p class="desc">내 분석에 해당하는 것을 모두 고르고, 가장 조심해야 할 점을 내 분석에 맞게 써 주세요.</p>
+    <div class="cks" id="cautions"></div>
+    <label class="f" for="caution">내 분석에서 특히 조심할 점 <small>10자 이상</small></label>
+    <textarea id="caution" maxlength="300" placeholder="예 : 늦게 자는 학생 중 학원을 늦게 마치는 학생이 많다면, 집중도가 낮은 이유가 수면이 아니라 피로일 수도 있다."></textarea>
+    <div class="cnt" id="cautionC">0자 / 10자 이상</div>
+  </section>
+
+  <section>
+    <div class="submitbar"><button class="btn pri" id="bSend" style="font-size:16px;padding:12px 26px">계획서 제출하기</button><div class="msg" id="msg"></div></div>
+  </section>
+</main>
+
+<main class="wrap" id="doneBox" style="display:none">
+  <section class="done">
+    <div style="font-size:44px">🎉</div>
+    <h2 style="justify-content:center;font-size:22px">계획서를 제출했어요!</h2>
+    <p style="color:var(--sub)">다음 시간에 이 계획대로 실제 데이터를 분석해요. 아래 요약을 메모해 두면 좋아요.</p>
+    <div class="summary" id="summary"></div>
+    <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn" id="bCopy">요약 복사하기</button>
+      <button class="btn" id="bAgain">고쳐서 다시 제출하기</button>
+    </div>
+    <p style="color:var(--sub);font-size:13.5px;margin-top:14px">다시 제출하면 마지막에 낸 것이 반영돼요.</p>
+  </section>
+</main>
+
+<script>
+"use strict";
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbyshmGi1j2Me5O8y3L_uh_1u6Gz397l7vp6CUCeGBldK0IXggcrytqZ_A2qPVUUFrXOvg/exec";
+const VARS = [{"v": "b01_스크린타임", "n": 1, "t": "기본 문항", "q": "어제 하루 휴대폰 스크린 타임은 몇 분이었나요? (휴대폰 설정에서 확인할 수 있어요)", "k": "n", "m": "단위 : 분"}, {"v": "b02_수면시간", "n": 2, "t": "기본 문항", "q": "평일에 평균 몇 시간 자나요? (예 : 6시간 30분이면 6.5)", "k": "n", "m": "단위 : 시간"}, {"v": "b03_아침식사", "n": 3, "t": "기본 문항", "q": "평일 아침 식사는 어떻게 하나요?", "k": "o", "m": "1 = 거의 안 먹는다 / 2 = 주 2~4번 먹는다 / 3 = 거의 매일 먹는다"}, {"v": "b04_통학시간", "n": 4, "t": "기본 문항", "q": "집에서 학교까지 오는 데 몇 분 걸리나요?", "k": "n", "m": "단위 : 분"}, {"v": "b05_운동일수", "n": 5, "t": "기본 문항", "q": "일주일에 땀이 날 만큼 운동하는 날은 며칠인가요?", "k": "o", "m": "1 = 0일 / 2 = 1~2일 / 3 = 3~4일 / 4 = 5일 이상"}, {"v": "b06_공부시간대", "n": 6, "t": "기본 문항", "q": "하루 중 공부가 가장 잘 되는 시간대는 언제인가요?", "k": "c", "m": "고른 보기 글자 그대로"}, {"v": "b07_스트레스대처", "n": 7, "t": "기본 문항", "q": "스트레스를 받을 때 가장 먼저 하는 것은 무엇인가요?", "k": "c", "m": "고른 보기 글자 그대로"}, {"v": "b08_숏폼과몰입", "n": 8, "t": "기본 문항", "q": "숏폼(쇼츠·릴스 등)을 보다가 생각보다 훨씬 오래 본 적이 얼마나 자주 있나요?", "k": "o", "m": "1 = 거의 없다 / 2 = 한 달에 한두 번 / 3 = 일주일에 한두 번 / 4 = 일주일에 서너 번 / 5 = 거의 매일"}, {"v": "b09_진로결정", "n": 9, "t": "기본 문항", "q": "내 진로를 어느 정도 정했나요?", "k": "o", "m": "1 = 전혀 못 정했다 / 2 = 조금 생각해 봤다 / 3 = 몇 가지로 좁혔다 / 4 = 거의 정했다 / 5 = 확실히 정했다"}, {"v": "b10_카페인", "n": 10, "t": "기본 문항", "q": "일주일에 카페인 음료(커피·에너지 음료 등)를 몇 번 마시나요?", "k": "o", "m": "1 = 안 마신다 / 2 = 1~2번 / 3 = 3~5번 / 4 = 6번 이상"}, {"v": "q11_취침시각", "n": 11, "t": "수면·휴대폰", "q": "평일에 보통 잠자리에 드는 시각은?", "k": "o", "m": "1 = 오후 10시 이전 / 2 = 오후 10시~11시 / 3 = 오후 11시~12시 / 4 = 오전 12시~1시 / 5 = 오전 1시 이후"}, {"v": "q12_기상피로", "n": 12, "t": "수면·휴대폰", "q": "아침에 일어났을 때 피로감은 어느 정도인가요?", "k": "o", "m": "1 = 거의 없다 / 2 = 조금 있다 / 3 = 보통이다 / 4 = 많은 편이다 / 5 = 매우 많다"}, {"v": "q13_기상시각", "n": 13, "t": "수면·휴대폰", "q": "평일에 보통 몇 시에 일어나나요?", "k": "o", "m": "1 = 6시 이전 / 2 = 6시~6시 30분 / 3 = 6시 30분~7시 / 4 = 7시~7시 30분 / 5 = 7시 30분 이후"}, {"v": "q14_숏폼시간", "n": 14, "t": "수면·휴대폰", "q": "하루 평균 숏폼(쇼츠·릴스 등)을 몇 분 보나요?", "k": "n", "m": "단위 : 분"}, {"v": "q15_자기전숏폼", "n": 15, "t": "수면·휴대폰", "q": "등교 전날 잠들기 전 1시간 동안 숏폼을 몇 분 보나요? (안 보면 0)", "k": "n", "m": "단위 : 분"}, {"v": "q16_폰많이쓰는때", "n": 16, "t": "수면·휴대폰", "q": "하루 중 휴대폰을 가장 오래 쓰는 때는 언제인가요?", "k": "c", "m": "고른 보기 글자 그대로"}, {"v": "q17_미루기", "n": 17, "t": "수면·휴대폰", "q": "해야 할 일이 있는데도 당장의 재미 때문에 계획한 일을 미룬 적이 얼마나 있나요?", "k": "o", "m": "1 = 거의 없다 / 2 = 드물다 / 3 = 가끔 있다 / 4 = 자주 있다 / 5 = 거의 항상 그렇다"}, {"v": "q18_1교시집중", "n": 18, "t": "수업·집중", "q": "평소 1교시 수업에 얼마나 집중하나요?", "k": "o", "m": "1 = 거의 집중하지 못한다 / 2 = 잘 집중하지 못하는 편이다 / 3 = 보통이다 / 4 = 잘 집중하는 편이다 / 5 = 매우 잘 집중한다"}, {"v": "q19_집중안되는교시", "n": 19, "t": "수업·집중", "q": "하루 중 가장 집중이 안 되는 교시는?", "k": "c", "m": "고른 보기 글자 그대로"}, {"v": "q20_조는날", "n": 20, "t": "수업·집중", "q": "보통 일주일 가운데 수업 시간에 조는 날은 며칠인가요?", "k": "o", "m": "1 = 0일 / 2 = 1~2일 / 3 = 3~4일 / 4 = 거의 매일"}, {"v": "q21_졸린날씨", "n": 21, "t": "수업·집중", "q": "어떤 날 가장 나른하고 잠이 잘 오나요?", "k": "c", "m": "고른 보기 글자 그대로"}, {"v": "q22_자습시간", "n": 22, "t": "공부·성적", "q": "평일 하루 스스로 공부하는 시간은 몇 분인가요? (학원·인강 제외)", "k": "n", "m": "단위 : 분"}, {"v": "q23_공부방법", "n": 23, "t": "공부·성적", "q": "주로 어떤 방법으로 공부하나요?", "k": "c", "m": "고른 보기 글자 그대로"}, {"v": "q24_수학학원", "n": 24, "t": "공부·성적", "q": "수학 학원에 다니나요?", "k": "c", "m": "고른 보기 글자 그대로"}, {"v": "q25_전체등급", "n": 25, "t": "공부·성적", "q": "이번 학기 전체 성적은 대략 몇 등급대인가요? (답하지 않아도 돼요)", "k": "o", "m": "1 = 1등급대 / 2 = 2등급대 / 3 = 3등급대 / 4 = 4등급대 / 5 = 5등급대"}, {"v": "q26_국어등급", "n": 26, "t": "공부·성적", "q": "이번 학기 국어 예상 등급은? (답하지 않아도 돼요)", "k": "o", "m": "1 = 1등급대 / 2 = 2등급대 / 3 = 3등급대 / 4 = 4등급대 / 5 = 5등급대"}, {"v": "q27_영어등급", "n": 27, "t": "공부·성적", "q": "이번 학기 영어 예상 등급은? (답하지 않아도 돼요)", "k": "o", "m": "1 = 1등급대 / 2 = 2등급대 / 3 = 3등급대 / 4 = 4등급대 / 5 = 5등급대"}, {"v": "q28_수학등급", "n": 28, "t": "공부·성적", "q": "이번 학기 수학 예상 등급은? (답하지 않아도 돼요)", "k": "o", "m": "1 = 1등급대 / 2 = 2등급대 / 3 = 3등급대 / 4 = 4등급대 / 5 = 5등급대"}, {"v": "q29_데과등급", "n": 29, "t": "공부·성적", "q": "이번 학기 데이터 과학 예상 등급은? (답하지 않아도 돼요)", "k": "o", "m": "1 = 1등급대 / 2 = 2등급대 / 3 = 3등급대 / 4 = 4등급대 / 5 = 5등급대"}, {"v": "q30_성적만족", "n": 30, "t": "공부·성적", "q": "지금 내 성적에 얼마나 만족하나요?", "k": "o", "m": "1 = 전혀 만족하지 않는다 / 2 = 만족하지 않는 편이다 / 3 = 보통이다 / 4 = 만족하는 편이다 / 5 = 매우 만족한다"}, {"v": "q31_공부만큼성적", "n": 31, "t": "공부·성적", "q": "성적이 공부한 만큼 나온다고 생각하나요?", "k": "o", "m": "1 = 전혀 그렇지 않다 / 2 = 그렇지 않은 편이다 / 3 = 보통이다 / 4 = 그런 편이다 / 5 = 매우 그렇다"}, {"v": "q32_공부동기", "n": 32, "t": "공부·성적", "q": "공부하려는 동기는 어느 정도인가요?", "k": "o", "m": "1 = 매우 약하다 / 2 = 약한 편이다 / 3 = 보통이다 / 4 = 강한 편이다 / 5 = 매우 강하다"}, {"v": "q33_샤프가격", "n": 33, "t": "공부·성적", "q": "지금 쓰는 샤프의 가격은 대략 얼마인가요? (샤프를 안 쓰면 비워 두세요)", "k": "n", "m": "단위 : 원"}, {"v": "q34_AI사용횟수", "n": 34, "t": "AI 활용", "q": "일주일에 공부 목적으로 AI 서비스를 몇 번 쓰나요? (안 쓰면 0)", "k": "n", "m": "단위 : 번"}, {"v": "q35_AI도움", "n": 35, "t": "AI 활용", "q": "AI가 학습 내용을 이해하는 데 얼마나 도움이 되나요?", "k": "o", "m": "1 = 전혀 도움이 안 된다 / 2 = 별로 도움이 안 된다 / 3 = 보통이다 / 4 = 도움이 되는 편이다 / 5 = 매우 도움이 된다"}, {"v": "q36_AI검증", "n": 36, "t": "AI 활용", "q": "생성형 AI가 준 정보를 다른 자료로 확인하는 편인가요?", "k": "o", "m": "1 = 전혀 확인하지 않는다 / 2 = 거의 확인하지 않는다 / 3 = 절반 정도 확인한다 / 4 = 대부분 확인한다 / 5 = 항상 확인한다"}, {"v": "q37_카페인이유", "n": 37, "t": "카페인·스트레스", "q": "카페인 음료를 마시는 가장 큰 이유는?", "k": "c", "m": "고른 보기 글자 그대로"}, {"v": "q38_학업스트레스", "n": 38, "t": "카페인·스트레스", "q": "최근 일주일 동안 학업 스트레스를 얼마나 느꼈나요?", "k": "o", "m": "1 = 전혀 느끼지 않았다 / 2 = 조금 느꼈다 / 3 = 보통이다 / 4 = 많이 느꼈다 / 5 = 매우 많이 느꼈다"}, {"v": "q39_스트레스원인", "n": 39, "t": "카페인·스트레스", "q": "스트레스의 가장 큰 원인은 무엇인가요?", "k": "c", "m": "고른 보기 글자 그대로"}, {"v": "q40_매점이용", "n": 40, "t": "생활·소비·여가", "q": "학교 매점을 얼마나 자주 이용하나요?", "k": "o", "m": "1 = 거의 안 간다 / 2 = 주 1~2번 / 3 = 주 3~4번 / 4 = 거의 매일"}, {"v": "q41_용돈지출", "n": 41, "t": "생활·소비·여가", "q": "지난달 용돈으로 쓴 돈은 어느 정도인가요? (교통비 제외)", "k": "o", "m": "1 = 5만 원 이하 / 2 = 6만~15만 원 / 3 = 16만~30만 원 / 4 = 31만 원 이상"}, {"v": "q42_영화장소", "n": 42, "t": "생활·소비·여가", "q": "영화를 주로 어디에서 보나요?", "k": "c", "m": "고른 보기 글자 그대로"}, {"v": "q43_영화길이", "n": 43, "t": "생활·소비·여가", "q": "주로 보는 영화의 상영 시간은?", "k": "o", "m": "1 = 100분 미만 / 2 = 100~120분 / 3 = 120~150분 / 4 = 150분 이상"}, {"v": "q44_분리배출", "n": 44, "t": "생활·소비·여가", "q": "최근 일주일 동안 학교에서 재활용 쓰레기를 기준에 맞게 분리배출한 비율은?", "k": "o", "m": "1 = 0% / 2 = 1~25% / 3 = 26~50% / 4 = 51~75% / 5 = 76~100%"}, {"v": "q45_환경중요", "n": 45, "t": "생활·소비·여가", "q": "여러 사회 문제 가운데 환경 문제는 얼마나 중요하다고 생각하나요?", "k": "o", "m": "1 = 전혀 중요하지 않다 / 2 = 중요하지 않은 편이다 / 3 = 보통이다 / 4 = 중요한 편이다 / 5 = 매우 중요하다"}, {"v": "q46_다수따르기", "n": 46, "t": "생각과 가치", "q": "내 판단이 다수의 의견과 다를 때 다수를 따르는 편인가요?", "k": "o", "m": "1 = 전혀 그렇지 않다 / 2 = 그렇지 않은 편이다 / 3 = 보통이다 / 4 = 그런 편이다 / 5 = 매우 그렇다"}, {"v": "q47_생활만족", "n": 47, "t": "생각과 가치", "q": "지금 나의 생활에 얼마나 만족하나요?", "k": "o", "m": "1 = 전혀 만족하지 않는다 / 2 = 만족하지 않는 편이다 / 3 = 보통이다 / 4 = 만족하는 편이다 / 5 = 매우 만족한다"}, {"v": "q48_경제정부역할", "n": 48, "t": "생각과 가치", "q": "경제에서 정부의 역할에 대한 내 생각과 가장 가까운 것은?", "k": "o", "m": "1 = 시장에 맡기고 정부는 거의 개입하지 않아야 한다 / 2 = 시장 중심으로 가되 꼭 필요할 때만 정부가 개입해야 한다 / 3 = 시장의 자율과 정부의 개입이 비슷하게 균형을 이뤄야 한다 / 4 = 정부가 적극적으로 개입하되 시장의 자율도 존중해야 한다 / 5 = 정부가 적극적으로 개입해 불평등을 줄여야 한다"}, {"v": "q49_평화방법", "n": 49, "t": "생각과 가치", "q": "나라의 평화를 지키는 방법에 대한 내 생각과 가장 가까운 것은?", "k": "o", "m": "1 = 강한 국방력이 평화를 지키는 가장 확실한 방법이다 / 2 = 국방력이 더 중요하지만 외교도 필요하다 / 3 = 국방력과 외교가 똑같이 중요하다 / 4 = 외교가 더 중요하지만 국방력도 필요하다 / 5 = 외교와 협력으로 충분히 평화를 지킬 수 있다"}, {"v": "q50_정치성향", "n": 50, "t": "생각과 가치", "q": "나의 정치적 생각은 어느 쪽에 가깝다고 생각하나요?", "k": "o", "m": "1 = 진보 / 2 = 약간 진보 / 3 = 중도 / 4 = 약간 보수 / 5 = 보수"}];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const KIND = { n: "숫자", o: "순서 숫자", c: "글자(범주)" };
+const METHODS = [
+  ["groupby", "그룹별 평균 비교", "X(또는 그룹)의 보기마다 Y의 평균을 구해 비교해요. df.groupby('X')['Y'].mean()"],
+  ["scatter", "산점도와 상관계수", "두 숫자 변수가 함께 커지거나 작아지는지 봐요. 순서 숫자면 spearman 상관계수를 써요."],
+  ["crosstab", "교차표", "두 범주가 함께 나타나는 횟수나 비율을 표로 봐요. pd.crosstab(df['X'], df['Y'])"],
+  ["bar", "막대그래프", "그룹별 평균이나 비율을 막대로 비교해요."],
+  ["box", "상자그림", "그룹마다 Y가 어떻게 퍼져 있는지(중앙값, 사분위수, 이상치) 비교해요."],
+  ["hist", "히스토그램", "한 변수의 값이 어떻게 분포하는지 봐요. 분석 전에 확인하면 좋아요."]
+];
+const CAUTIONS = [
+  "상관이 있어도 X가 Y의 원인이라고 단정할 수 없다",
+  "다른 변수(혼재 변수)가 X와 Y 모두에 영향을 줄 수 있다",
+  "응답하지 않은 사람(빈칸)이 많으면 결과가 한쪽으로 치우칠 수 있다",
+  "순서 숫자는 간격이 같지 않아 평균을 조심해서 해석해야 한다",
+  "응답자가 우리 학교 2학년뿐이라 다른 집단으로 넓혀 말하기 어렵다",
+  "그룹마다 응답자 수가 너무 적으면 차이가 우연일 수 있다"
+];
+
+/* 변수 고르는 칸 */
+function fillSelect(sel, optional) {
+  const groups = {};
+  VARS.forEach(v => (groups[v.t] = groups[v.t] || []).push(v));
+  let h = `<option value="">${optional ? "고르지 않음" : "골라 주세요"}</option>`;
+  for (const t in groups) h += `<optgroup label="${esc(t)}">` + groups[t].map(v => `<option value="${esc(v.v)}">${v.n}. ${esc(v.q.replace(/ \(.*?\)$/, ""))}</option>`).join("") + "</optgroup>";
+  sel.innerHTML = h;
+}
+const ROLES = [["vy", "iy", false], ["vx", "ix", false], ["vx2", "ix2", true], ["vg", "ig", true]];
+ROLES.forEach(([s, i, opt]) => { fillSelect($("#" + s), opt); $("#" + s).addEventListener("change", () => { showVar(s, i); recommend(); }); });
+const byName = n => VARS.find(v => v.v === n);
+function showVar(s, i) {
+  const v = byName($("#" + s).value), box = $("#" + i);
+  if (!v) { box.classList.remove("on"); return; }
+  box.innerHTML = `<div class="q">${v.n}. ${esc(v.q)}</div><div style="margin-top:4px"><span class="k k-${v.k}">${KIND[v.k]}</span>변수명 <code>${esc(v.v)}</code></div><div class="m">${esc(v.m)}</div>`;
+  box.classList.add("on");
+}
+
+/* 분석 방법 + 추천 */
+$("#methods").innerHTML = METHODS.map(([id, t, d]) => `<label class="mth" id="m_${id}"><input type="checkbox" value="${id}"><div><b>${t}<span class="tag">추천</span></b><span>${esc(d)}</span></div></label>`).join("");
+function recommend() {
+  const y = byName($("#vy").value), x = byName($("#vx").value), g = byName($("#vg").value);
+  const rec = new Set(); let hint = "";
+  if (y && x) {
+    const num = k => k === "n" || k === "o";
+    if (num(y.k) && num(x.k)) {
+      rec.add("scatter");
+      if (x.k === "o") { rec.add("groupby"); rec.add("bar"); }
+      hint = (x.k === "o" || y.k === "o")
+        ? "두 변수 모두 숫자로 다룰 수 있어요. 순서 숫자가 있으니 상관계수는 spearman을 쓰고, X의 보기별 평균을 비교해 보면 좋아요."
+        : "두 변수 모두 숫자예요. 산점도로 모양을 보고 상관계수를 구해 보세요.";
+    } else if (!num(x.k) && num(y.k)) {
+      rec.add("groupby"); rec.add("box"); rec.add("bar");
+      hint = "X가 글자(범주)이고 Y가 숫자예요. X의 보기별로 Y의 평균과 분포를 비교하는 게 잘 맞아요.";
+    } else if (num(x.k) && !num(y.k)) {
+      rec.add("groupby"); rec.add("box");
+      hint = "Y가 글자(범주)예요. Y의 보기별로 X의 평균을 비교해 보세요. 예 : df.groupby('Y')['X'].mean()";
+    } else {
+      rec.add("crosstab"); rec.add("bar");
+      hint = "두 변수 모두 글자(범주)예요. 교차표로 함께 나타나는 비율을 보고 막대그래프로 비교해 보세요.";
+    }
+    if (g) hint += ` 그룹 변수(${g.n}번)로 나눠 같은 분석을 반복해 보면, 그룹마다 관계가 달라지는지(심슨의 역설!)도 확인할 수 있어요.`;
+  }
+  METHODS.forEach(([id]) => $("#m_" + id).classList.toggle("rec", rec.has(id)));
+  const h = $("#mHint"); h.textContent = hint; h.classList.toggle("on", !!hint);
+}
+$("#cautions").innerHTML = CAUTIONS.map((c, i) => `<label><input type="checkbox" value="${i}"><span>${esc(c)}</span></label>`).join("");
+
+/* 글자 수 */
+[["hyp", 10], ["expect", 20], ["caution", 10]].forEach(([id, n]) => {
+  const el = $("#" + id), c = $("#" + id + "C");
+  el.addEventListener("input", () => { const k = el.value.trim().length; c.textContent = `${k}자 / ${n}자 이상`; c.classList.toggle("ok", k >= n); });
+});
+$("#sid").addEventListener("input", () => { $("#sid").value = $("#sid").value.replace(/\D/g, ""); });
+if (!ENDPOINT || ENDPOINT.indexOf("/exec") < 0) $("#noEndpoint").style.display = "block";
+
+/* 제출 */
+const label = n => { const v = byName(n); return v ? `${v.n}번 ${v.v}` : ""; };
+$("#bSend").onclick = async () => {
+  const msg = $("#msg"); msg.textContent = "";
+  const fail = (t, el) => { msg.textContent = t; if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.focus(); } };
+  const cls = $("#cls").value, sid = $("#sid").value.trim(), name = $("#name").value.trim();
+  if (!cls) return fail("반을 골라 주세요.", $("#cls"));
+  if (!/^\d{5}$/.test(sid)) return fail("학번 5자리를 써 주세요.", $("#sid"));
+  if (!name) return fail("이름을 써 주세요.", $("#name"));
+  const hyp = $("#hyp").value.trim(); if (hyp.length < 10) return fail(`가설을 10자 이상 써 주세요. (지금 ${hyp.length}자)`, $("#hyp"));
+  const y = $("#vy").value, x = $("#vx").value, x2 = $("#vx2").value, g = $("#vg").value;
+  if (!y) return fail("궁금한 결과(Y) 변수를 골라 주세요.", $("#vy"));
+  if (!x) return fail("영향을 줄 것 같은 것(X) 변수를 골라 주세요.", $("#vx"));
+  if (x === y) return fail("X와 Y는 서로 다른 변수로 골라 주세요.", $("#vx"));
+  const methods = [...document.querySelectorAll("#methods input:checked")].map(i => METHODS.find(m => m[0] === i.value)[1]);
+  if (!methods.length) return fail("분석 방법을 하나 이상 골라 주세요.", $("#methods"));
+  const expect = $("#expect").value.trim(); if (expect.length < 20) return fail(`예상 결과를 20자 이상 써 주세요. (지금 ${expect.length}자)`, $("#expect"));
+  const cks = [...document.querySelectorAll("#cautions input:checked")].map(i => CAUTIONS[+i.value]);
+  if (!cks.length) return fail("조심할 점을 하나 이상 골라 주세요.", $("#cautions"));
+  const caution = $("#caution").value.trim(); if (caution.length < 10) return fail(`조심할 점을 10자 이상 써 주세요. (지금 ${caution.length}자)`, $("#caution"));
+  const data = {
+    type: "plan", id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
+    cls, sid, name, hyp, y: label(y), x: label(x), x2: label(x2), g: label(g),
+    methods: methods.join(", "), expect, checks: cks.join(" / "), caution
+  };
+  if (!ENDPOINT || ENDPOINT.indexOf("/exec") < 0) return fail("제출 받을 곳이 설정되지 않았어요. 선생님께 알려 주세요.");
+  const btn = $("#bSend"); btn.disabled = true; btn.textContent = "보내는 중...";
+  let ok = false;
+  try { const r = await fetch(ENDPOINT, { method: "POST", body: JSON.stringify(data) }); const j = await r.json(); ok = !!j.ok; if (!ok) msg.textContent = j.msg || "제출하지 못했어요. 다시 눌러 주세요."; }
+  catch (e) { try { await fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: JSON.stringify(data) }); ok = true; } catch (e2) { msg.textContent = "인터넷 연결을 확인하고 다시 눌러 주세요."; } }
+  btn.disabled = false; btn.textContent = "계획서 제출하기";
+  if (!ok) return;
+  $("#summary").textContent = `[가설] ${hyp}\n[Y] ${data.y}\n[X] ${data.x}${data.x2 ? "\n[X2] " + data.x2 : ""}${data.g ? "\n[그룹] " + data.g : ""}\n[분석 방법] ${data.methods}\n[예상 결과] ${expect}\n[조심할 점] ${caution}`;
+  $("#form").style.display = "none"; $("#doneBox").style.display = "block"; scrollTo(0, 0);
+};
+$("#bCopy").onclick = () => navigator.clipboard && navigator.clipboard.writeText($("#summary").textContent).then(() => { $("#bCopy").textContent = "복사했어요 ✓"; });
+$("#bAgain").onclick = () => { $("#doneBox").style.display = "none"; $("#form").style.display = "block"; scrollTo(0, 0); };
+</script>
+</body>
+</html>
