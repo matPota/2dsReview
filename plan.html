@@ -38,12 +38,13 @@ textarea{min-height:84px;resize:vertical;line-height:1.6}
 .var{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px;background:#fbfcff;display:none;font-size:14px}
 .var.on{display:block}
 .var .q{font-weight:700}
+.k{display:inline-block;border-radius:99px;padding:1px 10px;font-size:12.5px;font-weight:800;margin-right:6px}
 .var .k{display:inline-block;border-radius:99px;padding:1px 10px;font-size:12.5px;font-weight:800;margin-right:6px}
 .k-n{background:#e3f6ec;color:#17663f}.k-o{background:#e8edff;color:#28348a}.k-c{background:#fff1d6;color:#8a5a00}
 .var .m{color:var(--sub);margin-top:4px}
 .var code{font-family:var(--mono);background:#f1f3f9;border-radius:4px;padding:0 5px}
 .roles{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13.5px;color:var(--sub);margin:-6px 0 6px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--sub);margin:-6px 0 6px}
 .methods{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .mth{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:14.5px;line-height:1.5}
 .mth input{margin-top:4px}
@@ -100,11 +101,18 @@ textarea{min-height:84px;resize:vertical;line-height:1.6}
     <h2><span class="no">3</span>쓸 변수 고르기</h2>
     <p class="desc">설문 문항 하나가 데이터의 열(변수) 하나가 돼요. 가설에서 <b>궁금한 결과</b>와 <b>그 결과에 영향을 줄 것 같은 것</b>을 골라 보세요.</p>
     <div class="legend"><span><span class="k k-n">숫자</span>값이 숫자 그대로</span><span><span class="k k-o">순서 숫자</span>보기 순서대로 1, 2, 3…</span><span><span class="k k-c">글자(범주)</span>고른 보기 글자 그대로</span></div>
+    <div class="hint on" style="margin-bottom:4px">
+      <b>X2와 그룹은 고르지 않아도 돼요.</b> 더 깊이 보고 싶은 사람만 골라요.<br>
+      · <b>X2</b> : Y에 영향을 줄 것 같은 다른 후보예요. X와 X2 중 어느 쪽이 Y와 더 관계가 깊은지 비교해요.<br>
+      &nbsp;&nbsp;예 : 1교시 집중(Y)에는 취침 시각(X)과 아침 식사(X2) 중 무엇이 더 관계있을까?<br>
+      · <b>그룹</b> : 데이터를 그룹별로 나눠 X와 Y의 관계가 그룹마다 똑같이 나타나는지 확인해요. 심슨의 역설처럼 나눠 보면 결과가 달라질 수 있어요.<br>
+      &nbsp;&nbsp;예 : 취침 시각(X)과 1교시 집중(Y)의 관계를 수학 학원에 다니는 학생과 안 다니는 학생으로 나눠 다시 보기
+    </div>
     <div class="roles">
       <div><label class="f" for="vy">궁금한 결과 (Y) <small>필수</small></label><select id="vy"></select><div class="var" id="iy"></div></div>
       <div><label class="f" for="vx">영향을 줄 것 같은 것 (X) <small>필수</small></label><select id="vx"></select><div class="var" id="ix"></div></div>
-      <div><label class="f" for="vx2">더 보고 싶은 것 (X2) <small>선택</small></label><select id="vx2"></select><div class="var" id="ix2"></div></div>
-      <div><label class="f" for="vg">나눠 볼 기준 (그룹) <small>선택 · 예 : 공부 방법별로 따로 보기</small></label><select id="vg"></select><div class="var" id="ig"></div></div>
+      <div><label class="f" for="vx2">또 다른 원인 후보 (X2) <small>선택 · X 말고 Y에 영향을 줄 것 같은 것</small></label><select id="vx2"></select><div class="var" id="ix2"></div></div>
+      <div><label class="f" for="vg">나눠서 다시 볼 기준 (그룹) <small>선택 · 그룹마다 X와 Y의 관계가 같은지 확인</small></label><select id="vg"></select><div class="var" id="ig"></div></div>
     </div>
   </section>
 
@@ -190,6 +198,7 @@ function showVar(s, i) {
   if (!v) { box.classList.remove("on"); return; }
   box.innerHTML = `<div class="q">${v.n}. ${esc(v.q)}</div><div style="margin-top:4px"><span class="k k-${v.k}">${KIND[v.k]}</span>변수명 <code>${esc(v.v)}</code></div><div class="m">${esc(v.m)}</div>`;
   box.classList.add("on");
+  if (s === "vg" && v.k === "n") box.innerHTML += `<div style="margin-top:6px;color:#b4561a;font-weight:700">⚠ 숫자 변수는 값이 너무 다양해서 그대로는 그룹이 되지 않아요. '7시간 미만 / 7시간 이상'처럼 구간을 나눌 기준을 예상 결과 칸에 함께 써 주세요.</div>`;
 }
 
 /* 분석 방법 + 추천 */
